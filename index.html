@@ -771,8 +771,8 @@
   </main>
 
   <!-- Settings / Color Palette Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="themed-card rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4">
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto overscroll-contain">
+    <div class="themed-card rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 max-h-[90dvh] overflow-y-auto overscroll-contain my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-primary">Settings</h3>
@@ -2048,8 +2048,14 @@
       updateTimeFormatButtons();
       renderThemeSwatches();
       settingsModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     };
-    const closeSettings = () => settingsModal.classList.add('hidden');
+    const closeSettings = () => {
+      settingsModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
 
     document.getElementById('settingsBtnDesktop').addEventListener('click', openSettings);
     document.getElementById('settingsBtnMobile').addEventListener('click', openSettings);
