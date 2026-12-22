@@ -571,9 +571,9 @@
     <section id="verdictBanner" class="themed-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-500">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-4 flex items-center gap-4 sm:gap-5">
-          <div id="verdictBadge" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/60 flex flex-col items-center justify-center shrink-0">
-            <span id="verdictText" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-500">GO</span>
-            <span id="verdictDayTag" class="text-[10px] font-mono uppercase tracking-wider text-secondary mt-0.5">Today</span>
+          <div id="verdictBadge" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/60 flex flex-col items-center justify-center shrink-0 px-1.5 text-center">
+            <span id="verdictText" class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-emerald-500">GO</span>
+            <span id="verdictDayTag" class="text-[10px] font-mono uppercase tracking-wider text-secondary mt-1">Today</span>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-muted">Safety Score</div>
@@ -1591,8 +1591,8 @@
           : { border: 'border-l-rose-500', box: 'bg-rose-500/15 border-rose-500/60', text: 'text-rose-500', summary: 'Forecast exceeds ' + profile.name + ' limits during much of the day.' };
 
       banner.className = 'themed-card rounded-2xl p-5 sm:p-6 border-l-4 ' + palette.border;
-      badge.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 ' + palette.box;
-      vText.className = 'text-2xl sm:text-3xl font-extrabold tracking-tight ' + palette.text;
+      badge.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 flex flex-col items-center justify-center shrink-0 px-1.5 text-center ' + palette.box;
+      vText.className = (evalRes.status === 'CAUTION' ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl') + ' font-extrabold tracking-tight leading-none ' + palette.text;
       vText.textContent = evalRes.status;
       document.getElementById('verdictDayTag').textContent = state.selectedDayIndex === 0 ? 'Today' : dObj.toLocaleDateString('en-US', { weekday: 'short' });
       document.getElementById('safetyScore').textContent = evalRes.score;
